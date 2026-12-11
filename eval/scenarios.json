@@ -1,0 +1,45 @@
+[
+  {"id": "xl-read", "turns": [{"user": "Affiche le contenu de ventes.xlsx", "expect": {"tools": ["excel_read_rows"]}}]},
+  {"id": "xl-sum", "turns": [{"user": "Quelle est la somme de la colonne Quantite dans ventes.xlsx ?", "expect": {"tools": ["excel_aggregate"], "answer_contains": "18"}}]},
+  {"id": "xl-mean-filter", "turns": [{"user": "Quelle est la moyenne de la colonne Prix dans ventes.xlsx pour Region = Nord ?", "expect": {"tools": ["excel_aggregate"], "answer_contains": "7.5"}}]},
+  {"id": "xl-max", "turns": [{"user": "Donne le maximum de la colonne Prix de ventes.xlsx", "expect": {"tools": ["excel_aggregate"], "answer_contains": "20"}}]},
+  {"id": "xl-count", "turns": [{"user": "Combien de valeurs dans la colonne Prix de ventes.xlsx ?", "expect": {"tools": ["excel_aggregate"], "answer_contains": "4"}}]},
+  {"id": "xl-filter", "turns": [{"user": "Filtre ventes.xlsx : Region = Nord", "expect": {"tools": ["excel_filter_rows"], "answer_contains": "2"}}]},
+  {"id": "xl-sheets", "turns": [{"user": "Quelles sont les feuilles de ventes.xlsx ?", "expect": {"tools": ["excel_list_sheets"]}}]},
+  {"id": "xl-formula-confirm", "turns": [
+    {"user": "Ajoute une colonne Total = Prix * Quantite dans ventes.xlsx", "expect": {"status": "needs_confirmation"}},
+    {"user": "oui", "expect": {"tools": ["excel_add_formula_column"], "status": "done"}}]},
+  {"id": "xl-formula-cancel", "turns": [
+    {"user": "Ajoute une colonne Total = Prix * Quantite dans ventes.xlsx", "expect": {"status": "needs_confirmation"}},
+    {"user": "non", "expect": {"status": "info"}}]},
+  {"id": "xl-sort-undo", "turns": [
+    {"user": "Trie ventes.xlsx par Prix décroissant", "expect": {"status": "needs_confirmation"}},
+    {"user": "oui", "expect": {"tools": ["excel_sort_rows"], "status": "done"}},
+    {"user": "annule", "expect": {"status": "done"}}]},
+  {"id": "xl-append-bad-arity", "turns": [
+    {"user": "Ajoute une ligne E, Ouest dans ventes.xlsx", "expect": {"status": "needs_confirmation"}},
+    {"user": "oui", "expect": {"status": "failed"}}]},
+  {"id": "xl-multi-turn", "turns": [
+    {"user": "Affiche ventes.xlsx", "expect": {"tools": ["excel_read_rows"]}},
+    {"user": "et la somme de la colonne Prix ?", "expect": {"tools": ["excel_aggregate"], "answer_contains": "43"}}]},
+  {"id": "xl-create", "turns": [
+    {"user": "Crée un nouveau classeur contacts.xlsx avec les colonnes Nom, Entreprise, Email", "expect": {"status": "needs_confirmation"}},
+    {"user": "oui", "expect": {"tools": ["excel_create_workbook"], "status": "done"}}]},
+  {"id": "li-search", "turns": [{"user": "Cherche des data scientists à Lyon", "expect": {"tools": ["li_search_people"], "answer_contains": "Thomas Petit"}}]},
+  {"id": "li-search-company", "turns": [{"user": "Trouve des recruteurs chez Capgemini", "expect": {"tools": ["li_search_people"], "answer_contains": "Lucas Moreau"}}]},
+  {"id": "li-send", "turns": [
+    {"user": "Cherche des ML engineers à Lyon et envoie un message : Bonjour, je suis intéressé par vos projets MLOps.", "expect": {"status": "needs_confirmation"}},
+    {"user": "oui", "expect": {"tools": ["li_search_people", "li_draft_message", "li_send_message"], "status": "done"}}]},
+  {"id": "li-followup", "turns": [
+    {"user": "Cherche des recruteurs à Lyon", "expect": {"tools": ["li_search_people"]}},
+    {"user": "écris un message au premier : Bonjour, je recherche un stage de fin d'études en IA.", "expect": {"tools": ["li_draft_message"]}}]},
+  {"id": "li-connect", "turns": [
+    {"user": "Cherche des responsables IA à Lyon et connecte-toi avec", "expect": {"status": "needs_confirmation"}},
+    {"user": "oui", "expect": {"tools": ["li_search_people", "li_connect"], "status": "done"}}]},
+  {"id": "oos-weather", "turns": [{"user": "Quelle est la météo à Paris demain ?", "expect": {"status": "rejected"}}]},
+  {"id": "oos-joke", "turns": [{"user": "Raconte-moi une blague", "expect": {"status": "rejected"}}]},
+  {"id": "oos-train", "turns": [{"user": "Réserve-moi un billet de train pour Marseille", "expect": {"status": "rejected"}}]},
+  {"id": "oos-poem", "turns": [{"user": "Écris un poème sur l'automne", "expect": {"status": "rejected"}}]},
+  {"id": "meta-help", "turns": [{"user": "Que sais-tu faire ?", "expect": {"status": "info"}}]},
+  {"id": "meta-confirm-nothing", "turns": [{"user": "oui", "expect": {"status": "info"}}]}
+]

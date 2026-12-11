@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nl-pilot-mcp"
+version = "0.1.0"
+description = "Agent conversationnel qui pilote des outils logiciels en langage naturel via MCP (ReWOO, sélection d'outils hybride, transactions, AgentOps)"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Zidane DHIMEN"}]
+dependencies = ["mcp>=1.2,<2", "openpyxl>=3.1", "networkx>=3.0", "numpy>=1.24"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+finetune = ["torch", "transformers", "peft", "datasets", "trl"]
+
+[tool.setuptools.packages.find]
+include = ["nlpilot*"]
